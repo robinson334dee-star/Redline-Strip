@@ -330,3 +330,130 @@ function rsSaveBuild() {
   alert("Engine build saved on this browser!");
 }
 </script>
+
+<style>
+#rsSuspension {
+  background:#171717;
+  color:white;
+  padding:20px;
+  margin:20px 0;
+  border:1px solid #555;
+  border-radius:12px;
+  font-family:Arial,sans-serif;
+}
+#rsSuspension h2 {color:#ff3939;}
+#rsSuspension label {display:block;margin-top:15px;}
+#rsSuspension input,#rsSuspension select {
+  width:100%;padding:10px;margin-top:6px;
+}
+#rsSuspension button {
+  width:100%;padding:13px;margin-top:18px;
+  background:#d71920;color:white;border:0;
+  font-weight:bold;border-radius:6px;
+}
+#rsSuspension output {color:#ff4545;font-weight:bold;}
+#rsTractionResults {
+  background:#292929;padding:15px;margin-top:18px;
+  border-radius:8px;
+}
+</style>
+
+<section id="rsSuspension">
+  <h2>SUSPENSION & TRACTION TUNER</h2>
+  <p>Set up your car for the starting line.</p>
+
+  <label>Rear Suspension</label>
+  <select id="rsRear">
+    <option value="4">Soft</option>
+    <option value="3">Medium</option>
+    <option value="2">Firm</option>
+    <option value="1">Race Stiff</option>
+  </select>
+
+  <label>Front Shock Setting</label>
+  <select id="rsFront">
+    <option value="1">Soft</option>
+    <option value="2">Medium</option>
+    <option value="3">Firm</option>
+  </select>
+
+  <label>Rear Tire Pressure (PSI)</label>
+  <input id="rsPressure" type="range"
+    min="8" max="30" value="16"
+    oninput="rsPressureValue.textContent=this.value">
+  <output id="rsPressureValue">16</output> PSI
+
+  <label>Launch RPM</label>
+  <input id="rsLaunch" type="range"
+    min="2000" max="7000" step="100" value="4500"
+    oninput="rsLaunchValue.textContent=this.value">
+  <output id="rsLaunchValue">4500</output> RPM
+
+  <label>Tire Type</label>
+  <select id="rsTire">
+    <option value="3">24-inch Slicks</option>
+    <option value="2">Drag Radials</option>
+    <option value="1">MT Streets</option>
+    <option value="0">Street Tires</option>
+  </select>
+
+  <label>Wheelie Bars</label>
+  <select id="rsBars">
+    <option value="1">Installed</option>
+    <option value="0">Removed</option>
+  </select>
+
+  <button type="button" onclick="rsRunTraction()">
+    TEST LAUNCH
+  </button>
+
+  <div id="rsTractionResults">
+    <h3>TRACK RESULTS</h3>
+    <p>Your launch test is waiting.</p>
+  </div>
+
+  <button type="button" onclick="rsSaveTraction()">
+    SAVE SUSPENSION SETUP
+  </button>
+</section>
+
+<script>
+function rsRunTraction() {
+  const rear = Number(document.getElementById("rsRear").value);
+  const pressure = Number(document.getElementById("rsPressure").value);
+  const launch = Number(document.getElementById("rsLaunch").value);
+  const tire = Number(document.getElementById("rsTire").value);
+  const bars = Number(document.getElementById("rsBars").value);
+
+  const pressureScore = Math.max(0, 10 - Math.abs(pressure - 16));
+  const launchScore = Math.max(0, 10 - Math.abs(launch - 4500) / 250);
+  const traction = Math.max(0, Math.min(100,
+    35 + tire * 12 + pressureScore + launchScore
+    + (rear === 3 ? 8 : 0) + bars * 5
+  ));
+
+  const sixtyFoot = (2.0 - traction / 250).toFixed(3);
+
+  document.getElementById("rsTractionResults").innerHTML = `
+    <h3>SIMULATED LAUNCH RESULTS</h3>
+    <p>Traction score: <strong>${traction.toFixed(0)}%</strong></p>
+    <p>Estimated 60-foot: <strong>${sixtyFoot} seconds</strong></p>
+    <p>Launch RPM: ${launch}</p>
+    <p>Tire pressure: ${pressure} PSI</p>
+    <p>These are prototype estimates, not real vehicle physics.</p>
+  `;
+}
+
+function rsSaveTraction() {
+  const setup = {
+    rear: document.getElementById("rsRear").value,
+    front: document.getElementById("rsFront").value,
+    pressure: document.getElementById("rsPressure").value,
+    launch: document.getElementById("rsLaunch").value,
+    tire: document.getElementById("rsTire").value,
+    bars: document.getElementById("rsBars").value
+  };
+  localStorage.setItem("redlineSuspension", JSON.stringify(setup));
+  alert("Suspension setup saved on this browser!");
+}
+</script>
