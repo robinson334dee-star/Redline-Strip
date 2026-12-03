@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REDLINE STRIP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#080808,#350000)}
+h1{font-size:clamp(42px,9vw,85px);color:#ed1717;font-weight:1000;font-style:italic;margin:0;text-shadow:3px 3px #fff}
+header p{letter-spacing:4px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#181818;padding:12px;gap:10px}
+nav a{color:white;text-decoration:none;padding:12px 16px;border:1px solid #555;font-weight:bold}
+nav a:hover{background:#c00}
+.hero{text-align:center;padding:65px 15px;background:radial-gradient(circle,#481010,#080808 70%)}
+.hero h2{font-size:38px}
+button{background:#d10b0b;color:white;border:0;padding:15px 25px;font-size:17px;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:20px}
+section{padding:35px 15px;border-bottom:1px solid #333}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:#191919;border:1px solid #444;padding:22px;text-align:center}
+.card h3{color:#ff3030}
+footer{text-align:center;padding:30px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>REDLINE STRIP</h1>
+<p>RACE • TUNE • UPGRADE • DOMINATE</p>
+</header>
+<nav>
+<a href="#home">HOME</a>
+<a href="#garage">GARAGE</a>
+<a href="#racing">RACING</a>
+<a href="#dyno">DYNO</a>
+<a href="#vip">VIP</a>
+<a href="#leaderboard">LEADERBOARD</a>
+</nav>
+<div class="hero" id="home">
+<h2>THE ULTIMATE RACING EXPERIENCE</h2>
+<p>Build your ride. Tune your setup. Own the strip.</p>
+<button onclick="document.getElementById('garage').scrollIntoView()">ENTER THE GARAGE</button>
+</div>
+<main>
+<section id="garage">
+<h2>YOUR GARAGE</h2>
+<div class="cards">
+<div class="card"><h3>LUCKLESS</h3><p>Your custom truck belongs here.</p></div>
+<div class="card"><h3>CAPONE</h3><p>ProCharger Nova build.</p></div>
+<div class="card"><h3>BIG RIMS RACING</h3><p>22-inch wheels and custom setups.</p></div>
+</div>
+</section>
+<section id="racing">
+<h2>RACE MODES</h2>
+<div class="cards">
+<div class="card"><h3>DRAG RACING</h3><p>Race down the strip.</p></div>
+<div class="card"><h3>4-LANE RACING</h3><p>Four lanes. One winner.</p></div>
+<div class="card"><h3>ROLL RACING</h3><p>Put your setup to the test.</p></div>
+<div class="card"><h3>BOAT RACING</h3><p>Take the competition to the water.</p></div>
+</div>
+</section>
+<section id="dyno">
+<h2>DYNO & TUNING</h2>
+<p>ProCharger • Turbochargers • Screw Blowers • Nitrous • Holley • Haltech • FuelTech</p>
+<p>Build your combination and chase more horsepower.</p>
+</section>
+<section id="vip">
+<h2>GET GAP VIP</h2>
+<div class="cards">
+<div class="card"><h3>1 MONTH</h3><p>$10</p></div>
+<div class="card"><h3>3 MONTHS</h3><p>$20</p></div>
+<div class="card"><h3>1 YEAR</h3><p>$75</p></div>
+</div>
+<p>VIP package: 10 million cash + 5 million gold.</p>
+</section>
+<section id="leaderboard">
+<h2>LEADERBOARD</h2>
+<p>Race results and rankings will appear here when connected to the game.</p>
+</section>
+</main>
+<footer>REDLINE STRIP • @redlineoutlawsracing</footer>
+</body>
+</html>
