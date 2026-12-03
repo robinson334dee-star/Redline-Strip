@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REDLINE STRIP - Garage</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;background:linear-gradient(120deg,#080808,#570000)}
+h1{color:#ff2929;font-size:clamp(32px,8vw,60px);font-style:italic;margin:0}
+header p{letter-spacing:3px}
+nav{background:#191919;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;font-weight:bold}
+main{max-width:1000px;margin:auto;padding:18px}
+.panel{background:#171717;border:1px solid #444;border-radius:9px;padding:18px;margin:15px 0}
+h2{color:#ff3333}
+label{display:block;margin:14px 0 6px;font-weight:bold}
+select,input{width:100%;padding:13px;background:#090909;color:white;border:1px solid #666;border-radius:5px;font-size:16px}
+button{background:#d10b0b;color:white;border:0;padding:14px 18px;margin:8px 5px 0 0;font-weight:bold;border-radius:5px;cursor:pointer}
+button:hover{background:#ff3030}
+.car{height:180px;background:radial-gradient(ellipse,#4b1515,#111 70%);display:flex;align-items:center;justify-content:center;font-size:70px;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#242424;padding:14px;border-radius:5px}
+.small{color:#aaa;font-size:13px}
+#saved{line-height:1.8}
+footer{text-align:center;color:#999;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>REDLINE STRIP</h1>
+<p>INTERACTIVE RACE GARAGE</p>
+</header>
+<nav><a href="index.html">← BACK TO HOME</a></nav>
+
+<main>
+<section class="panel">
+<h2>YOUR VEHICLE</h2>
+<div class="car" id="carDisplay">🏎️</div>
+<label>Select Vehicle</label>
+<select id="car">
+<option>Luckless - Custom Truck</option>
+<option>Capone - ProCharger Nova</option>
+<option>Custom Pro Mod</option>
+<option>Door Slammer</option>
+<option>Dragster</option>
+<option>Funny Car</option>
+<option>Donk</option>
+<option>Drag Racing Bike</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>ENGINE BUILDER</h2>
+<label>Engine combination</label>
+<select id="engine">
+<option>383 Small Block</option>
+<option>Big Block</option>
+<option>Small Block</option>
+<option>LS Engine</option>
+<option>Custom Racing Engine</option>
+</select>
+
+<label>Camshaft</label>
+<select id="cam">
+<option>Street Cam</option>
+<option>Big Cam</option>
+<option>Race Cam</option>
+<option>Custom Cam</option>
+</select>
+
+<label>Induction system</label>
+<select id="boost">
+<option>Naturally Aspirated</option>
+<option>Small Turbo</option>
+<option>Big Turbo</option>
+<option>Small ProCharger</option>
+<option>Big ProCharger</option>
+<option>Screw Blower</option>
+<option>Nitrous</option>
+<option>Turbo + Nitrous</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>TRANSMISSION & TUNING</h2>
+<label>Transmission</label>
+<select id="trans">
+<option>FTI Transmission</option>
+<option>M&M Transmission</option>
+<option>Automatic Racing Transmission</option>
+<option>Manual Transmission</option>
+</select>
+
+<label>Engine management</label>
+<select id="tuning">
+<option>Holley</option>
+<option>Haltech</option>
+<option>FuelTech</option>
+<option>Custom ECU</option>
+</select>
+
+<label>Shifter</label>
+<select id="shifter">
+<option>Air Shifter</option>
+<option>Manual Shifter</option>
+<option>Automatic</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>WHEELS & TIRES</h2>
+<label>Wheel setup</label>
+<select id="wheels">
+<option>22-inch Big Rims</option>
+<option>Standard Racing Wheels</option>
+<option>Custom Racing Wheels</option>
+</select>
+
+<label>Tire setup</label>
+<select id="tires">
+<option>24-inch Slicks</option>
+<option>Drag Radials</option>
+<option>MT Streets</option>
+<option>Street Tires</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>BUILD SUMMARY</h2>
+<div class="stats">
+<div class="stat">Vehicle<br><strong id="sCar">Luckless</strong></div>
+<div class="stat">Engine<br><strong id="sEngine">383 Small Block</strong></div>
+<div class="stat">Boost<br><strong id="sBoost">Naturally Aspirated</strong></div>
+<div class="stat">Tuning<br><strong id="sTune">Holley</strong></div>
+</div>
+<button onclick="updateSummary()">UPDATE BUILD</button>
+<button onclick="saveBuild()">SAVE BUILD</button>
+<button onclick="loadBuild()">LOAD SAVED BUILD</button>
+<p id="message" class="small">Choose your parts and save your combination.</p>
+</section>
+
+<section class="panel">
+<h2>SAVED BUILDS</h2>
+<div id="saved">No builds saved yet.</div>
+</section>
+</main>
+
+<footer>REDLINE STRIP • BUILD IT. TUNE IT. RACE IT.</footer>
+
+<script>
+const fields=["car","engine","cam","boost","trans","tuning","shifter","wheels","tires"];
+
+function updateSummary(){
+document.getElementById("sCar").textContent=car.value;
+document.getElementById("sEngine").textContent=engine.value;
+document.getElementById("sBoost").textContent=boost.value;
+document.getElementById("sTune").textContent=tuning.value;
+document.getElementById("message").textContent="Build summary updated.";
+}
+
+function saveBuild(){
+const build={};
+fields.forEach(id=>build[id]=document.getElementById(id).value);
+let builds=JSON.parse(localStorage.getItem("redlineBuilds")||"[]");
+builds.push(build);
+localStorage.setItem("redlineBuilds",JSON.stringify(builds));
+showBuilds();
+document.getElementById("message").textContent="Build saved on this browser!";
+updateSummary();
+}
+
+function loadBuild(){
+const builds=JSON.parse(localStorage.getItem("redlineBuilds")||"[]");
+if(!builds.length){
+document.getElementById("message").textContent="No saved builds found.";
+return;
+}
+const build=builds[builds.length-1];
+fields.forEach(id=>document.getElementById(id).value=build[id]);
+updateSummary();
+document.getElementById("message").textContent="Last saved build loaded.";
+}
+
+function showBuilds(){
+const builds=JSON.parse(localStorage.getItem("redlineBuilds")||"[]");
+document.getElementById("saved").innerHTML=builds.length
+? builds.map((b,i)=>`<div>Build ${i+1}: ${b.car} / ${b.engine} / ${b.boost}</div>`).join("")
+:"No builds saved yet.";
+}
+
+fields.forEach(id=>{
+document.getElementById(id).addEventListener("change",updateSummary);
+});
+updateSummary();
+showBuilds();
+</script>
+</body>
+</html>
