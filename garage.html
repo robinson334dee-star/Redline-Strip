@@ -199,3 +199,134 @@ showBuilds();
 </script>
 </body>
 </html>
+
+<style>
+  .dyno-panel {
+    background: #171717;
+    color: white;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #555;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+  }
+  .dyno-panel h2 { color: #ff3b30; }
+  .dyno-panel label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+  }
+  .dyno-panel select, .dyno-panel button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #777;
+    font-size: 16px;
+  }
+  .dyno-panel button {
+    background: #d71920;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .dyno-results {
+    background: #292929;
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 8px;
+  }
+  .dyno-results strong { color: #ff453a; }
+</style>
+
+<section class="dyno-panel">
+  <h2>REDLINE STRIP | ENGINE BUILDER</h2>
+  <p>Build your combination and run a simulated dyno test.</p>
+
+  <label>Engine</label>
+  <select id="rsEngine">
+    <option value="550">383 Small Block</option>
+    <option value="650">Big Block</option>
+    <option value="500">LS Engine</option>
+    <option value="700">Custom Racing Engine</option>
+  </select>
+
+  <label>Boost System</label>
+  <select id="rsBoost">
+    <option value="0">Naturally Aspirated</option>
+    <option value="150">Small Turbo</option>
+    <option value="300">Large Turbo</option>
+    <option value="180">Small ProCharger</option>
+    <option value="350">Large ProCharger</option>
+    <option value="250">Screw Blower</option>
+    <option value="200">Nitrous</option>
+    <option value="450">Turbo + Nitrous</option>
+  </select>
+
+  <label>Engine Management</label>
+  <select id="rsECU">
+    <option>Holley</option>
+    <option>Haltech</option>
+    <option>FuelTech</option>
+  </select>
+
+  <label>Transmission</label>
+  <select id="rsTrans">
+    <option>FTI</option>
+    <option>M&M</option>
+    <option>Air Shifter</option>
+  </select>
+
+  <label>Camshaft</label>
+  <select id="rsCam">
+    <option value="0">Street Cam</option>
+    <option value="75">Big Racing Cam</option>
+    <option value="125">Pro Mod Race Cam</option>
+  </select>
+
+  <button type="button" onclick="rsRunDyno()">
+    RUN DYNO TEST
+  </button>
+
+  <div class="dyno-results" id="rsResults">
+    <h3>DYNO RESULTS</h3>
+    <p>Build your engine and run the dyno.</p>
+  </div>
+
+  <button type="button" onclick="rsSaveBuild()">
+    SAVE ENGINE BUILD
+  </button>
+</section>
+
+<script>
+function rsRunDyno() {
+  const engine = Number(document.getElementById("rsEngine").value);
+  const boost = Number(document.getElementById("rsBoost").value);
+  const cam = Number(document.getElementById("rsCam").value);
+
+  const hp = engine + boost + cam;
+  const torque = Math.round(hp * 0.88);
+
+  document.getElementById("rsResults").innerHTML = `
+    <h3>DYNO RESULTS</h3>
+    <p><strong>Horsepower:</strong> ${hp.toLocaleString()} HP</p>
+    <p><strong>Torque:</strong> ${torque.toLocaleString()} LB-FT</p>
+    <p><strong>ECU:</strong> ${document.getElementById("rsECU").value}</p>
+    <p><strong>Transmission:</strong> ${document.getElementById("rsTrans").value}</p>
+    <p>Simulated results, not real engine measurements.</p>
+  `;
+}
+
+function rsSaveBuild() {
+  const build = {
+    engine: document.getElementById("rsEngine").value,
+    boost: document.getElementById("rsBoost").value,
+    ecu: document.getElementById("rsECU").value,
+    transmission: document.getElementById("rsTrans").value,
+    cam: document.getElementById("rsCam").value
+  };
+
+  localStorage.setItem("redlineEngineBuild", JSON.stringify(build));
+  alert("Engine build saved on this browser!");
+}
+</script>
